@@ -1,0 +1,50 @@
+prediction-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <div class="prediction-container">
+        <h2>Prediction</h2>
+        <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Uploaded MRI" class="uploaded-img"/>
+        <p><strong>Predicted Tumor Type:</strong> {{ pred_label }}</p>
+        <p><strong>Confidence:</strong> {{ confidence }}%</p>
+        <button id="explain-btn">Generate Explanation (LIME)</button>
+        <button id="home-btn" onclick="window.location='{{ url_for('index') }}'">Back to Home</button>
+
+        <div id="loading" style="display:none;">
+            <div class="loading-bar">
+                <div class="loading-progress" id="loading-progress">0%</div>
+            </div>
+            <p>Generating explanation... Please wait.</p>
+        </div>
+    </div>
+
+<script>
+    const explainBtn = document.getElementById('explain-btn');
+    const loadingDiv = document.getElementById('loading');
+
+    explainBtn.addEventListener('click', () => {
+        explainBtn.style.display = 'none';
+        loadingDiv.style.display = 'block';
+
+        let progress = 0;
+        const interval = setInterval(() => {
+            if (progress >= 100) {
+                clearInterval(interval);
+                // Redirect to explanation route when loading finishes
+                window.location.href = `/explanation/{{ filename }}/{{ pred_label|lower }}`;
+            } else {
+                progress += 1;
+                document.getElementById('loading-progress').textContent = progress + '%';
+            }
+        }, 30); // Adjust speed here for loading animation
+    });
+</script>
+
+</body>
+</html>

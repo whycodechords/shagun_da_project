@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brain Tumor Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <div class="welcome-container">
+        <h1 id="welcome-text"></h1>
+    </div>
+
+    <div class="modal" id="upload-modal">
+        <div class="modal-content">
+            <h2>Upload MRI Image</h2>
+            <form action="{{ url_for('upload_and_predict') }}" method="POST" enctype="multipart/form-data">
+                <input type="file" accept="image/*" name="image" required />
+                <button type="submit">Predict Tumor</button>
+            </form>
+        </div>
+    </div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

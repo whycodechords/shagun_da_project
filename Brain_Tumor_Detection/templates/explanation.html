@@ -1,0 +1,18 @@
+explanation-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LIME Explanation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <div class="explanation-container">
+        <h2>LIME Explanation</h2>
+        <img src="data:image/png;base64,{{ lime_img_b64 }}" alt="LIME Explanation" class="explanation-img"/>
+        <br/>
+        <button onclick="window.location='{{ url_for('index') }}'">Return to Home</button>
+    </div>
+</body>
+</html>

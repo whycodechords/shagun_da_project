@@ -1,0 +1,250 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --bg-color: #1a1a2e;
+    --card-color: #16213e;
+    --primary-color: #0f3460;
+    --secondary-color: #e94560;
+    --font-color: #e0e0e0;
+    --font-light: #a0a0a0;
+    --border-color: #535353;
+    --uninfected-color: #4CAF50;
+    --parasitized-color: #f44336;
+}
+
+body {
+    font-family: 'Roboto Mono', monospace;
+    background-color: var(--bg-color);
+    color: var(--font-color);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    font-weight: 400;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* --- Typewriter --- */
+#typewriter-title::after {
+    content: '_';
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #ff6b81;
+}
+
+.btn-secondary {
+    background-color: var(--primary-color);
+    color: var(--font-color);
+}
+.btn-secondary:hover {
+    background-color: #1a4a8a;
+}
+.btn-secondary:disabled {
+    background-color: var(--border-color);
+    cursor: not-allowed;
+}
+
+
+/* --- Upload Box (index.html) --- */
+.upload-box {
+    background-color: var(--card-color);
+    padding: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--primary-color);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.upload-box h2 {
+    margin-top: 0;
+}
+
+.upload-box p {
+    color: var(--font-light);
+    margin-bottom: 30px;
+}
+
+.file-input {
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+}
+
+.file-label {
+    background-color: var(--primary-color);
+    color: var(--font-color);
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: block;
+    margin-bottom: 15px;
+    transition: background-color 0.3s ease;
+}
+.file-label:hover {
+    background-color: #1a4a8a;
+}
+
+.file-name-display {
+    display: block;
+    color: var(--font-light);
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+/* --- Result Page --- */
+.result-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+    .result-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.result-card {
+    background-color: var(--card-color);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.uploaded-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 5px;
+    margin: 15px auto;
+    display: block;
+    border: 2px solid var(--border-color);
+}
+
+.prediction-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.parasitized {
+    background-color: var(--parasitized-color);
+    color: white;
+}
+
+.uninfected {
+    background-color: var(--uninfected-color);
+    color: white;
+}
+
+.confidence-text {
+    font-size: 1.2rem;
+    text-align: center;
+    color: var(--font-light);
+}
+
+/* --- XAI Controls & Loader --- */
+.xai-controls {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+.xai-controls .btn {
+    flex-grow: 1;
+}
+
+.loader-container {
+    margin-top: 20px;
+}
+.loader-container p {
+    text-align: center;
+    color: var(--font-light);
+}
+
+.progress-bar {
+    width: 100%;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-inner {
+    width: 0%;
+    height: 30px;
+    background-color: var(--secondary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: width 0.5s ease;
+}
+
+.explanation-output {
+    margin-top: 20px;
+}
+
+.explanation-output img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    border: 2px solid var(--border-color);
+}

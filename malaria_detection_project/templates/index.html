@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaria Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="typewriter-title"></h1>
+        </header>
+
+        <main>
+            <div class="upload-box">
+                <h2>Upload Cell Image</h2>
+                <p>Upload an image of a blood cell to detect Malaria.</p>
+                <form action="/predict" method="POST" enctype="multipart/form-data">
+                    <input type="file" name="file" id="file" class="file-input" accept="image/png, image/jpeg" required>
+                    <label for="file" class="file-label">Click to Choose Image</label>
+                    <span id="file-name" class="file-name-display">No file chosen...</span>
+                    <button type="submit" class="btn btn-primary">Analyze Image</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Run typewriter effect on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            startTypewriter('typewriter-title', 'Welcome to the Malaria Detection Application.');
+            
+            // Script for file input label
+            const fileInput = document.getElementById('file');
+            const fileNameDisplay = document.getElementById('file-name');
+            if (fileInput) {
+                fileInput.addEventListener('change', (e) => {
+                    const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen...';
+                    fileNameDisplay.textContent = fileName;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

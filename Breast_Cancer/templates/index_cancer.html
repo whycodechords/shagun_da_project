@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction (XGBoost)</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎗️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #ec4899 0%, #d946ef 100%); } /* Pink/Purple Gradient */
+        .card-shadow { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+        .hover-lift { transition: all 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); }
+        .navbar-blur { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.95); }
+        .input-field { transition: border-color 0.2s ease; }
+        .input-field:focus { border-color: #a855f7; outline: none; box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2); }
+        .loader { border-top-color: #a855f7; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-pink-50 min-h-screen">
+    <nav class="sticky top-0 w-full z-50 navbar-blur border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3 cursor-pointer">
+                    <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">🎗️</span>
+                    </div>
+                    <h1 class="text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">Cancer Predict</h1>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-8 pb-16">
+        <section id="predictionSection" class="section-content">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl card-shadow p-6 md:p-8">
+                        <div class="text-center mb-8">
+                            <div class="text-6xl mb-4">🎗️</div>
+                            <h2 class="text-3xl font-bold text-gray-800 mb-2">Breast Cancer Prediction</h2>
+                            <p class="text-gray-600">Enter the diagnostic measurements for prediction.</p>
+                        </div>
+                        <form id="cancerForm">
+                            <!-- Input fields will be generated here by JavaScript -->
+                            <div id="formFields" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4 mb-8">
+                                <!-- Example:
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Feature Name</label>
+                                    <input type="number" step="any" name="feature_name" placeholder="Enter value" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 input-field" required>
+                                </div>
+                                -->
+                            </div>
+                            <div class="text-center">
+                                <button id="predictBtn" type="submit" class="bg-gradient-to-r from-pink-600 to-purple-600 text-white px-8 py-3 rounded-lg font-semibold text-lg hover:from-pink-700 hover:to-purple-700 shadow-lg transform hover:scale-105 transition duration-200">
+                                    <span id="btnText">Predict Risk</span>
+                                    <span id="btnLoader" class="hidden ml-2 inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full loader"></span>
+                                </button>
+                            </div>
+                        </form>
+                        <div id="results" class="hidden mt-8"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-yellow-50 border-t border-yellow-200 py-4 fixed bottom-0 w-full">
+        <div class="container mx-auto px-4">
+            <p class="text-center text-yellow-600 text-sm">⚠️ Medical Disclaimer: For educational purposes only. Always consult a healthcare professional.</p>
+        </div>
+    </footer>
+
+    <script>
+        const featureNames = [
+            'radius_mean', 'texture_mean', 'perimeter_mean', 'area_mean', 'smoothness_mean', 
+            'compactness_mean', 'concavity_mean', 'concave points_mean', 'symmetry_mean', 
+            'fractal_dimension_mean', 'radius_se', 'texture_se', 'perimeter_se', 'area_se', 
+            'smoothness_se', 'compactness_se', 'concavity_se', 'concave points_se', 
+            'symmetry_se', 'fractal_dimension_se', 'radius_worst', 'texture_worst', 
+            'perimeter_worst', 'area_worst', 'smoothness_worst', 'compactness_worst', 
+            'concavity_worst', 'concave points_worst', 'symmetry_worst', 'fractal_dimension_worst'
+        ];
+
+        function generateFormFields() {
+            const container = document.getElementById('formFields');
+            container.innerHTML = featureNames.map(name => {
+                // Format label for better readability
+                const label = name.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()); 
+                return `
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">${label}</label>
+                        <input type="number" step="any" name="${name}" placeholder="Value for ${label}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 input-field text-sm" required>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('cancerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const form = e.target;
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            const formData = new FormData(form);
+            const btn = document.getElementById('predictBtn');
+            const btnText = document.getElementById('btnText');
+            const loader = document.getElementById('btnLoader');
+            
+            // Disable button and show loader
+            btn.disabled = true;
+            btnText.textContent = 'Analyzing...';
+            loader.classList.remove('hidden');
+            document.getElementById('results').classList.add('hidden');
+
+            fetch('/api/predict_cancer', { method: 'POST', body: formData })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        showResults(data.result);
+                    } else {
+                        alert('Error: ' + data.message);
+                    }
+                })
+                .catch(err => {
+                    console.error('Fetch Error:', err);
+                    alert('An unexpected error occurred: ' + err);
+                })
+                .finally(() => {
+                    // Re-enable button and hide loader
+                    btn.disabled = false;
+                    btnText.textContent = 'Predict Risk';
+                    loader.classList.add('hidden');
+                });
+        });
+
+        function showResults(resultText) {
+            const container = document.getElementById('results');
+            const isHighRisk = resultText.toLowerCase().includes('high risk');
+            const color = isHighRisk ? 'red' : 'green';
+            const icon = isHighRisk ? '🚨' : '✅';
+            
+            container.innerHTML = `
+                <div class="bg-gray-50 rounded-lg p-6 border border-${color}-200">
+                    <div class="text-center mb-6">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-${color}-100 rounded-full mb-4">
+                            <span class="text-3xl">${icon}</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Prediction Result</h3>
+                        <p class="text-gray-600 font-medium text-lg text-${color}-600">${resultText}</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-purple-800 mb-2">Next Steps</h4>
+                        <ul class="text-purple-700 text-sm space-y-1">
+                            <li>Consult a healthcare professional to discuss these results.</li>
+                            <li>This AI prediction is a tool, not a final diagnosis.</li>
+                        </ul>
+                    </div>
+                    <div class="text-center mt-6">
+                        <button onclick="resetForm()" class="bg-gray-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-700 transition-colors">Test Again</button>
+                    </div>
+                </div>
+            `;
+            container.classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('cancerForm').reset();
+        }
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            generateFormFields();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Analysis Result</h1>
+        </header>
+
+        <main class="result-layout">
+            <div class="result-card">
+                <h2>Prediction</h2>
+                <img src="{{ image_path }}" alt="Uploaded Image" class="uploaded-image">
+                <div class="prediction-text 
+                    {{ 'uninfected' if prediction == 'Uninfected' else 'parasitized' }}">
+                    <strong>Status:</strong> {{ prediction }}
+                </div>
+                <div class="confidence-text">
+                    <strong>Confidence:</strong> {{ confidence }}%
+                </div>
+            </div>
+
+            <div class="result-card">
+                <h2>Explainable AI (XAI)</h2>
+                <p>Generate an explanation to see *why* the model made this decision.</p>
+                
+                <div class="xai-controls">
+                    <button class="btn btn-secondary" id="btn-lime">Generate LIME</button>
+                    <button class="btn btn-secondary" id="btn-shap">Generate SHAP</button>
+                </div>
+
+                <div class="loader-container" id="loader" style="display: none;">
+                    <p>Generating explanation... this may take a minute.</p>
+                    <div class="progress-bar">
+                        <div class="progress-bar-inner" id="progress-bar-inner">0%</div>
+                    </div>
+                </div>
+
+                <div id="explanation-output" class="explanation-output">
+                    </div>
+            </div>
+        </main>
+
+        <footer>
+            <a href="/" class="btn btn-primary">Analyze Another Image</a>
+        </footer>
+    </div>
+
+    <script>
+        const ORIGINAL_IMAGE_PATH = {{ original_image_path | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Attach event listeners for XAI buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            attachXaiListeners(ORIGINAL_IMAGE_PATH);
+        });
+    </script>
+</body>
+</html>

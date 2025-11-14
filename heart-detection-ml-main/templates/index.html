@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heart Disease Prediction</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 
+      Link to the CSS file. 
+      This 'url_for' command tells Flask to look in the 'static' folder 
+      for a file named 'style.css'.
+    -->
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <!-- Main Prediction Card -->
+    <div class="card">
+      <h1>Heart Disease Prediction</h1>
+      <!-- <h1 style="color: red; background: yellow;">TEST - If you see this styled, CSS is not loading!</h1>  -->
+
+      <p class="card-description">
+        Enter the patient's details below to predict the likelihood of heart
+        disease.
+      </p>
+
+      <!-- Prediction Form -->
+      <form action="/predict" method="POST">
+        <div class="form-grid">
+          <!-- Feature Inputs -->
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input
+              type="number"
+              name="age"
+              id="age"
+              required
+              class="form-input"
+              placeholder="e.g., 52"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="sex">Sex</label>
+            <select name="sex" id="sex" required class="form-select">
+              <option value="1">Male</option>
+              <option value="0">Female</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cp">Chest Pain Type</label>
+            <select name="cp" id="cp" required class="form-select">
+              <option value="0">Typical Angina</option>
+              <option value="1">Atypical Angina</option>
+              <option value="2">Non-anginal Pain</option>
+              <option value="3">Asymptomatic</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+            <input
+              type="number"
+              name="trestbps"
+              id="trestbps"
+              required
+              class="form-input"
+              placeholder="e.g., 120"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="chol">Serum Cholesterol (mg/dl)</label>
+            <input
+              type="number"
+              name="chol"
+              id="chol"
+              required
+              class="form-input"
+              placeholder="e.g., 211"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="fbs">Fasting Blood Sugar > 120 mg/dl</label>
+            <select name="fbs" id="fbs" required class="form-select">
+              <option value="1">True</option>
+              <option value="0">False</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="restecg">Resting ECG Results</label>
+            <select name="restecg" id="restecg" required class="form-select">
+              <option value="0">Normal</option>
+              <option value="1">ST-T wave abnormality</option>
+              <option value="2">
+                Probable or definite left ventricular hypertrophy
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="thalach">Max Heart Rate Achieved</label>
+            <input
+              type="number"
+              name="thalach"
+              id="thalach"
+              required
+              class="form-input"
+              placeholder="e.g., 142"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="exang">Exercise Induced Angina</label>
+            <select name="exang" id="exang" required class="form-select">
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="oldpeak">ST depression (Oldpeak)</label>
+            <input
+              type="number"
+              step="0.1"
+              name="oldpeak"
+              id="oldpeak"
+              required
+              class="form-input"
+              placeholder="e.g., 1.8"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="slope">Slope of Peak Exercise ST</label>
+            <select name="slope" id="slope" required class="form-select">
+              <option value="0">Upsloping</option>
+              <option value="1">Flat</option>
+              <option value="2">Downsloping</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ca"># Major Vessels (0-4) colored by Flourosopy</label>
+            <select name="ca" id="ca" required class="form-select">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-span-2">
+            <label for="thal">Thalassemia</label>
+            <select name="thal" id="thal" required class="form-select">
+              <option value="0">Unknown (0)</option>
+              <option value="1">Normal (1)</option>
+              <option value="2">Fixed defect (2)</option>
+              <option value="3">Reversible defect (3)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="btn-submit-container">
+          <button type="submit" class="btn-submit">Predict</button>
+        </div>
+      </form>
+
+      <!-- Prediction Result Area -->
+      {% if prediction_text %}
+      <div class="result-container">
+        <div
+          class="result-box {% if prediction_status == 'danger' %} result-box-danger {% else %} result-box-safe {% endif %}"
+          role="alert"
+        >
+          <p class="result-title">Prediction Result:</p>
+          <p class="result-text">{{ prediction_text }}</p>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

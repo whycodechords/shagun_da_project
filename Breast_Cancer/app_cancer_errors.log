@@ -1,0 +1,304 @@
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+ERROR:app:Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\Breast Cancer\app.py", line 63, in home
+    return render_template('index_cancer.html')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\loaders.py", line 125, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 98, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: index_cancer.html
+INFO:werkzeug:127.0.0.1 - - [22/Oct/2025 21:12:46] "[35m[1mGET / HTTP/1.1[0m" 500 -
+INFO:werkzeug:127.0.0.1 - - [22/Oct/2025 21:12:46] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+ERROR:app:Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\Breast Cancer\app.py", line 63, in home
+    return render_template('index_cancer.html')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\loaders.py", line 125, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 98, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: index_cancer.html
+INFO:werkzeug:127.0.0.1 - - [22/Oct/2025 21:12:56] "[35m[1mGET / HTTP/1.1[0m" 500 -
+ERROR:app:Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\Breast Cancer\app.py", line 63, in home
+    return render_template('index_cancer.html')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\loaders.py", line 125, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 98, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: index_cancer.html
+INFO:werkzeug:127.0.0.1 - - [22/Oct/2025 21:12:57] "[35m[1mGET / HTTP/1.1[0m" 500 -
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+ERROR:app:Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\Breast Cancer\app.py", line 63, in home
+    return render_template('index_cancer.html')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\loaders.py", line 125, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 98, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: index_cancer.html
+INFO:werkzeug:127.0.0.1 - - [22/Oct/2025 21:13:32] "[35m[1mGET / HTTP/1.1[0m" 500 -
+ERROR:app:Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\Breast Cancer\app.py", line 63, in home
+    return render_template('index_cancer.html')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1081, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 1010, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\environment.py", line 969, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\jinja2\loaders.py", line 125, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 64, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shiva\AppData\Roaming\Python\Python312\site-packages\flask\templating.py", line 98, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: index_cancer.html
+INFO:werkzeug:127.0.0.1 - - [22/Oct/2025 21:13:35] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-10-22 21:16:29,818 INFO:Model loaded successfully.
+2025-10-22 21:16:29,820 INFO:Scaler loaded successfully.
+2025-10-22 21:16:29,993 INFO:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2025-10-22 21:16:29,993 INFO:[33mPress CTRL+C to quit[0m
+2025-10-22 21:16:30,125 INFO:127.0.0.1 - - [22/Oct/2025 21:16:30] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-10-22 21:16:30,307 INFO:127.0.0.1 - - [22/Oct/2025 21:16:30] "GET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-10-22 21:16:30,342 INFO:127.0.0.1 - - [22/Oct/2025 21:16:30] "GET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-10-22 21:16:30,593 INFO:127.0.0.1 - - [22/Oct/2025 21:16:30] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-10-22 21:16:30,617 INFO:127.0.0.1 - - [22/Oct/2025 21:16:30] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-10-22 21:28:45,434 INFO:Model loaded successfully.
+2025-10-22 21:28:45,435 INFO:Scaler loaded successfully.
+2025-10-22 21:28:45,587 INFO:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2025-10-22 21:28:45,587 INFO:[33mPress CTRL+C to quit[0m
+2025-10-22 21:28:45,650 INFO:127.0.0.1 - - [22/Oct/2025 21:28:45] "GET / HTTP/1.1" 200 -
+2025-10-22 22:02:13,182 DEBUG:Received request for /api/predict_cancer
+2025-10-22 22:02:13,184 DEBUG:Received form data: {'radius_mean': '17.99', 'texture_mean': '10.38', 'perimeter_mean': '122.8', 'area_mean': '1001', 'smoothness_mean': '0.1184', 'compactness_mean': '0.2776', 'concavity_mean': '0.3001', 'concave points_mean': '0.1471', 'symmetry_mean': '0.2419', 'fractal_dimension_mean': '0.07871', 'radius_se': '1.095', 'texture_se': '0.9053', 'perimeter_se': '8.589', 'area_se': '153.4', 'smoothness_se': '0.006399', 'compactness_se': '0.04904', 'concavity_se': '0.05373', 'concave points_se': '0.01587', 'symmetry_se': '0.03003', 'fractal_dimension_se': '0.006193', 'radius_worst': '25.38', 'texture_worst': '17.33', 'perimeter_worst': '184.6', 'area_worst': '2019', 'smoothness_worst': '0.1622', 'compactness_worst': '0.6656', 'concavity_worst': '0.7119', 'concave points_worst': '0.2654', 'symmetry_worst': '0.4601', 'fractal_dimension_worst': '0.1189'}
+2025-10-22 22:02:13,184 DEBUG:Processed input values: [17.99, 10.38, 122.8, 1001.0, 0.1184, 0.2776, 0.3001, 0.1471, 0.2419, 0.07871, 1.095, 0.9053, 8.589, 153.4, 0.006399, 0.04904, 0.05373, 0.01587, 0.03003, 0.006193, 25.38, 17.33, 184.6, 2019.0, 0.1622, 0.6656, 0.7119, 0.2654, 0.4601, 0.1189]
+2025-10-22 22:02:13,184 DEBUG:Numpy array shape before scaling: (1, 30)
+2025-10-22 22:02:13,184 DEBUG:Attempting to scale data...
+2025-10-22 22:02:13,192 DEBUG:Scaled data shape: (1, 30)
+2025-10-22 22:02:13,193 DEBUG:Attempting prediction...
+2025-10-22 22:02:13,200 DEBUG:Raw prediction: 1
+2025-10-22 22:02:13,203 DEBUG:Prediction probabilities: [0.0907535 0.9092465]
+2025-10-22 22:02:13,203 INFO:Prediction successful: High risk of Breast Cancer detected (Malignant). Confidence: 90.9%. Please consult a doctor.
+2025-10-22 22:02:13,204 INFO:127.0.0.1 - - [22/Oct/2025 22:02:13] "POST /api/predict_cancer HTTP/1.1" 200 -
+2025-10-22 22:06:41,043 DEBUG:Received request for /api/predict_cancer
+2025-10-22 22:06:41,048 DEBUG:Received form data: {'radius_mean': '13.54', 'texture_mean': '14.36', 'perimeter_mean': '87.46', 'area_mean': '566.3', 'smoothness_mean': '0.09779', 'compactness_mean': '0.08129', 'concavity_mean': '0.06664', 'concave points_mean': '0.04781', 'symmetry_mean': '0.1885', 'fractal_dimension_mean': '0.05766', 'radius_se': '0.2699', 'texture_se': '0.7886', 'perimeter_se': '2.058', 'area_se': '22.75', 'smoothness_se': '0.00525', 'compactness_se': '0.02043', 'concavity_se': '0.02392', 'concave points_se': '0.007149', 'symmetry_se': '0.02174', 'fractal_dimension_se': '0.004194', 'radius_worst': '15.11', 'texture_worst': '23', 'perimeter_worst': '99.04', 'area_worst': '716.9', 'smoothness_worst': '0.1131', 'compactness_worst': '0.1489', 'concavity_worst': '0.1506', 'concave points_worst': '0.07029', 'symmetry_worst': '0.2965', 'fractal_dimension_worst': '0.07858'}
+2025-10-22 22:06:41,048 DEBUG:Processed input values: [13.54, 14.36, 87.46, 566.3, 0.09779, 0.08129, 0.06664, 0.04781, 0.1885, 0.05766, 0.2699, 0.7886, 2.058, 22.75, 0.00525, 0.02043, 0.02392, 0.007149, 0.02174, 0.004194, 15.11, 23.0, 99.04, 716.9, 0.1131, 0.1489, 0.1506, 0.07029, 0.2965, 0.07858]
+2025-10-22 22:06:41,048 DEBUG:Numpy array shape before scaling: (1, 30)
+2025-10-22 22:06:41,048 DEBUG:Attempting to scale data...
+2025-10-22 22:06:41,049 DEBUG:Scaled data shape: (1, 30)
+2025-10-22 22:06:41,050 DEBUG:Attempting prediction...
+2025-10-22 22:06:41,057 DEBUG:Raw prediction: 0
+2025-10-22 22:06:41,059 DEBUG:Prediction probabilities: [0.9954022  0.00459777]
+2025-10-22 22:06:41,060 INFO:Prediction successful: No signs of Breast Cancer detected (Benign). Confidence: 99.5%. You appear healthy.
+2025-10-22 22:06:41,061 INFO:127.0.0.1 - - [22/Oct/2025 22:06:41] "POST /api/predict_cancer HTTP/1.1" 200 -
+2025-10-24 09:03:01,245 INFO:Model loaded successfully.
+2025-10-24 09:03:01,248 INFO:Scaler loaded successfully.
+2025-10-24 09:03:01,416 INFO:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2025-10-24 09:03:01,417 INFO:[33mPress CTRL+C to quit[0m
+2025-10-24 09:03:02,052 INFO:127.0.0.1 - - [24/Oct/2025 09:03:02] "GET / HTTP/1.1" 200 -
+2025-10-24 09:05:28,696 INFO:127.0.0.1 - - [24/Oct/2025 09:05:28] "GET / HTTP/1.1" 200 -
+2025-10-24 09:38:41,033 DEBUG:Received request for /api/predict_cancer
+2025-10-24 09:38:41,038 DEBUG:Received form data: {'radius_mean': '11.84', 'texture_mean': '18.7', 'perimeter_mean': '77.93', 'area_mean': '440.6', 'smoothness_mean': '0.1109', 'compactness_mean': '0.1516', 'concavity_mean': '0.1218', 'concave points_mean': '0.05089', 'symmetry_mean': '0.1937', 'fractal_dimension_mean': '0.0647', 'radius_se': '0.2525', 'texture_se': '1.001', 'perimeter_se': '1.822', 'area_se': '19.4', 'smoothness_se': '0.00602', 'compactness_se': '0.03996', 'concavity_se': '0.0438', 'concave points_se': '0.01234', 'symmetry_se': '0.01766', 'fractal_dimension_se': '0.005969', 'radius_worst': '13.3', 'texture_worst': '27.87', 'perimeter_worst': '88.77', 'area_worst': '530.2', 'smoothness_worst': '0.136', 'compactness_worst': '0.3297', 'concavity_worst': '0.09653', 'concave points_worst': '0.09653', 'symmetry_worst': '0.2112', 'fractal_dimension_worst': '0.08732'}
+2025-10-24 09:38:41,038 DEBUG:Processed input values: [11.84, 18.7, 77.93, 440.6, 0.1109, 0.1516, 0.1218, 0.05089, 0.1937, 0.0647, 0.2525, 1.001, 1.822, 19.4, 0.00602, 0.03996, 0.0438, 0.01234, 0.01766, 0.005969, 13.3, 27.87, 88.77, 530.2, 0.136, 0.3297, 0.09653, 0.09653, 0.2112, 0.08732]
+2025-10-24 09:38:41,039 DEBUG:Numpy array shape before scaling: (1, 30)
+2025-10-24 09:38:41,039 DEBUG:Attempting to scale data...
+2025-10-24 09:38:41,073 DEBUG:Scaled data shape: (1, 30)
+2025-10-24 09:38:41,073 DEBUG:Attempting prediction...
+2025-10-24 09:38:41,094 DEBUG:Raw prediction: 0
+2025-10-24 09:38:41,097 DEBUG:Prediction probabilities: [0.99006623 0.00993377]
+2025-10-24 09:38:41,097 INFO:Prediction successful: No signs of Breast Cancer detected (Benign). Confidence: 99.0%. You appear healthy.
+2025-10-24 09:38:41,098 INFO:127.0.0.1 - - [24/Oct/2025 09:38:41] "POST /api/predict_cancer HTTP/1.1" 200 -
+2025-10-25 19:39:38,903 ERROR:\u274c Error loading model: No module named 'xgboost'
+2025-10-25 19:39:42,481 INFO:Scaler loaded successfully.
+2025-10-25 19:39:42,516 INFO:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2025-10-25 19:39:42,517 INFO:[33mPress CTRL+C to quit[0m
+2025-10-25 19:39:55,613 INFO:127.0.0.1 - - [25/Oct/2025 19:39:55] "GET / HTTP/1.1" 200 -
+2025-10-25 19:45:24,281 INFO:Model loaded successfully.
+2025-10-25 19:45:24,283 INFO:Scaler loaded successfully.
+2025-10-25 19:45:24,438 INFO:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2025-10-25 19:45:24,438 INFO:[33mPress CTRL+C to quit[0m
+2025-10-25 19:45:24,527 INFO:127.0.0.1 - - [25/Oct/2025 19:45:24] "GET / HTTP/1.1" 200 -
+2025-10-25 19:50:38,261 DEBUG:Received request for /api/predict_cancer
+2025-10-25 19:50:38,263 DEBUG:Received form data: {'radius_mean': '11.84', 'texture_mean': '18.7', 'perimeter_mean': '77.93', 'area_mean': '440.6', 'smoothness_mean': '0.1109', 'compactness_mean': '0.1516', 'concavity_mean': '0.1218', 'concave points_mean': '0.05089', 'symmetry_mean': '0.1937', 'fractal_dimension_mean': '0.0647', 'radius_se': '0.2525', 'texture_se': '1.001', 'perimeter_se': '1.822', 'area_se': '19.4', 'smoothness_se': '0.00602', 'compactness_se': '0.03996', 'concavity_se': '0.0438', 'concave points_se': '0.01234', 'symmetry_se': '0.01766', 'fractal_dimension_se': '0.005969', 'radius_worst': '13.3', 'texture_worst': '27.87', 'perimeter_worst': '88.77', 'area_worst': '530.2', 'smoothness_worst': '0.136', 'compactness_worst': '0.3297', 'concavity_worst': '0.09653', 'concave points_worst': '0.09653', 'symmetry_worst': '0.2112', 'fractal_dimension_worst': '0.08732'}
+2025-10-25 19:50:38,263 DEBUG:Processed input values: [11.84, 18.7, 77.93, 440.6, 0.1109, 0.1516, 0.1218, 0.05089, 0.1937, 0.0647, 0.2525, 1.001, 1.822, 19.4, 0.00602, 0.03996, 0.0438, 0.01234, 0.01766, 0.005969, 13.3, 27.87, 88.77, 530.2, 0.136, 0.3297, 0.09653, 0.09653, 0.2112, 0.08732]
+2025-10-25 19:50:38,263 DEBUG:Numpy array shape before scaling: (1, 30)
+2025-10-25 19:50:38,263 DEBUG:Attempting to scale data...
+2025-10-25 19:50:38,275 DEBUG:Scaled data shape: (1, 30)
+2025-10-25 19:50:38,275 DEBUG:Attempting prediction...
+2025-10-25 19:50:38,279 DEBUG:Raw prediction: 0
+2025-10-25 19:50:38,280 DEBUG:Prediction probabilities: [0.99006623 0.00993377]
+2025-10-25 19:50:38,280 INFO:Prediction successful: No signs of Breast Cancer detected (Benign). Confidence: 99.0%. You appear healthy.
+2025-10-25 19:50:38,280 INFO:127.0.0.1 - - [25/Oct/2025 19:50:38] "POST /api/predict_cancer HTTP/1.1" 200 -
+2025-10-25 20:47:40,899 INFO:Model loaded successfully.
+2025-10-25 20:47:40,900 INFO:Scaler loaded successfully.
+2025-10-25 20:47:41,169 INFO:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2025-10-25 20:47:41,169 INFO:[33mPress CTRL+C to quit[0m
+2025-10-25 20:47:41,371 INFO:127.0.0.1 - - [25/Oct/2025 20:47:41] "GET / HTTP/1.1" 200 -
+2025-10-25 20:48:05,837 INFO:127.0.0.1 - - [25/Oct/2025 20:48:05] "GET / HTTP/1.1" 200 -
+2025-10-25 20:53:36,854 INFO:127.0.0.1 - - [25/Oct/2025 20:53:36] "GET / HTTP/1.1" 200 -
+2025-11-05 03:00:55,058 INFO:Model loaded successfully.
+2025-11-05 03:00:55,059 INFO:Scaler loaded successfully.
+2025-11-05 03:00:55,246 INFO:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2025-11-05 03:00:55,246 INFO:[33mPress CTRL+C to quit[0m
+2025-11-05 03:00:56,141 INFO:127.0.0.1 - - [05/Nov/2025 03:00:56] "GET / HTTP/1.1" 200 -
+2025-11-05 03:02:42,085 INFO:127.0.0.1 - - [05/Nov/2025 03:02:42] "GET / HTTP/1.1" 200 -
+2025-11-06 11:31:48,617 INFO:Model loaded successfully.
+2025-11-06 11:31:48,619 INFO:Scaler loaded successfully.
+2025-11-06 11:31:48,882 INFO:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2025-11-06 11:31:48,882 INFO:[33mPress CTRL+C to quit[0m
+2025-11-06 11:31:50,149 INFO:127.0.0.1 - - [06/Nov/2025 11:31:50] "GET / HTTP/1.1" 200 -
+2025-11-06 11:33:33,756 INFO:127.0.0.1 - - [06/Nov/2025 11:33:33] "GET / HTTP/1.1" 200 -
+2025-11-06 11:36:07,777 INFO:127.0.0.1 - - [06/Nov/2025 11:36:07] "GET / HTTP/1.1" 200 -
